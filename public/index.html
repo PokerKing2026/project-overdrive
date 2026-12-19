@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROJECT: OVERDRIVE</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<div id="menu" class="overlay">
+  <section class="card">
+    <div class="eyebrow">MULTIPLAYER HERO-SHOOTER · PROTOTYP 0.1</div>
+    <h1>PROJECT <span>OVERDRIVE</span></h1>
+    <p>Wähle deinen Helden und betrete die Trainingsarena. Sammle Erfahrung, teste deine Fähigkeiten und entdecke die Karte.</p>
+    <label>HELD
+      <select id="hero"><option value="vanguard">VANGUARD · TANK</option><option value="pulse">PULSE · DAMAGE</option><option value="medic">NOVA · SUPPORT</option></select>
+    </label>
+    <label>MAUS-SENSITIVITÄT <output id="sensOut">1.0×</output>
+      <input id="sens" type="range" min=".2" max="2.5" step=".1" value="1">
+    </label>
+    <div class="toggles"><label><input id="sound" type="checkbox" checked> Soundeffekte</label><label><input id="quality" type="checkbox" checked> Hohe Grafik</label></div>
+    <button id="start">ARENA BETRETEN</button>
+    <small>WASD bewegen · Maus umsehen · Linksklick Energieimpuls · Q Fähigkeit · E Spezialfähigkeit · ESC Menü</small>
+  </section>
+</div>
+<div id="hud">
+ <div class="top"><div class="brand">OVERDRIVE <small>TRAINING SECTOR 07</small></div><div class="topright"><span id="mode">TRAINING</span><span id="clock">00:00</span><button id="pause">Ⅱ</button></div></div>
+ <div class="crosshair"><i></i><b></b></div>
+ <div class="objective"><small>MISSION</small><strong>ARENA SÄUBERN</strong><span>Aktiviere die Trainingsdrohnen</span></div>
+ <div class="bottom">
+  <div class="hero"><div class="portrait" id="portrait">V</div><div><strong id="heroName">VANGUARD</strong><small id="heroRole">TANK · FRONTLINER</small><div class="health"><i id="healthbar"></i></div><b id="health">300 / 300</b></div></div>
+  <div class="abilities"><div class="ability"><kbd>Q</kbd><b id="qIcon">DASH</b><small>FÄHIGKEIT</small><em id="qCd"></em></div><div class="ability ultimate"><kbd>E</kbd><b id="eIcon">PULSE</b><small>ULTIMATE</small><em id="eCd"></em></div></div>
+  <div class="ammo"><strong id="ammo">24</strong><small>ENERGIE</small><span id="score">PUNKTE 0000</span></div>
+ </div>
+ <div id="toast"></div>
+ <div id="help">WASD · MAUS · KLICK · Q · E · ESC</div>
+</div>
+<script type="module" src="game.js"></script>
+</body></html>
